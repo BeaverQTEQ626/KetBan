@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kết Bạn Thân - Arslie Connect</title>
+  <style>
+    body {
+      background: linear-gradient(#ff758c, #ff7eb3);
+      font-family: Arial;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: none;
+      margin: 5px 0;
+    }
+    button {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .user {
+      background: rgba(255,255,255,0.15);
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💞 Kết Bạn Thân</h1>
+<p>Nhập info để tìm người hợp cạ nha Arslie 😆</p>
+
+<div class="box">
+  <input id="name" placeholder="Tên của Arslie" />
+  <input id="hobby" placeholder="Sở thích (game, nhạc, bóng đá...)" />
+  <button onclick="findFriend()">Tìm bạn thân</button>
+</div>
+
+<div class="box" id="result"></div>
+
+<script>
+  const profiles = [
+    {name:"Linh", hobby:"game"},
+    {name:"Minh", hobby:"nhạc"},
+    {name:"An", hobby:"bóng đá"},
+    {name:"Hà", hobby:"anime"},
+    {name:"Tuấn", hobby:"code"},
+    {name:"My", hobby:"du lịch"},
+    {name:"Khoa", hobby:"game"},
+    {name:"Vy", hobby:"nhạc"},
+    {name:"Long", hobby:"bóng đá"},
+    {name:"Nhi", hobby:"anime"}
+  ];
+
+  function findFriend() {
+    const name = document.getElementById("name").value.trim();
+    const hobby = document.getElementById("hobby").value.trim().toLowerCase();
+    const box = document.getElementById("result");
+
+    if (!name || !hobby) {
+      box.innerHTML = "😅 Nhập đủ thông tin đi Arslie ơi!";
+      return;
+    }
+
+    const matches = profiles.filter(p => p.hobby.includes(hobby));
+    box.innerHTML = `<h3>💖 Kết quả cho ${name}</h3>`;
+
+    if (matches.length === 0) {
+      box.innerHTML += "<p>😢 Chưa thấy ai hợp, thử lại nha!</p>";
+      return;
+    }
+
+    matches.forEach(p => {
+      box.innerHTML += `
+        <div class="user">
+          👤 ${p.name}<br>
+          ❤️ Chung sở thích: ${p.hobby}<br>
+          <button onclick="alert('💬 Bắt đầu chat với ${p.name}!')">Kết bạn</button>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+  </html>
