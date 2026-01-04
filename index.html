@@ -30,19 +30,31 @@
       border: none;
       cursor: pointer;
       font-size: 16px;
+      margin-top: 5px;
     }
     .user {
       background: rgba(255,255,255,0.15);
-      margin: 8px 0;
-      padding: 10px;
+      margin: 10px 0;
+      padding: 12px;
       border-radius: 10px;
+    }
+    .bar {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 15px;
+      margin: 5px 0;
+    }
+    .fill {
+      height: 100%;
+      background: #00ffcc;
     }
   </style>
 </head>
 <body>
 
 <h1>💞 Kết Bạn Thân</h1>
-<p>Nhập info để tìm người hợp cạ nha Arslie 😆</p>
+<p>Nhập info để tìm người hợp cậu nha 😆</p>
 
 <div class="box">
   <input id="name" placeholder="Tên của Arslie" />
@@ -66,13 +78,24 @@
     {name:"Nhi", hobby:"anime"}
   ];
 
+  function randomMatch(base) {
+    return Math.min(100, base + Math.floor(Math.random() * 21));
+  }
+
+  function levelText(percent) {
+    if (percent >= 90) return "💍 Bạn thân định mệnh";
+    if (percent >= 75) return "💖 Hợp cạ cao";
+    if (percent >= 60) return "🙂 Nói chuyện ổn";
+    return "😅 Chưa hợp lắm";
+  }
+
   function findFriend() {
     const name = document.getElementById("name").value.trim();
     const hobby = document.getElementById("hobby").value.trim().toLowerCase();
     const box = document.getElementById("result");
 
     if (!name || !hobby) {
-      box.innerHTML = "😅 Nhập đủ thông tin đi Arslie ơi!";
+      box.innerHTML = "😅 Nhập đủ thông tin đi cậu ơi!";
       return;
     }
 
@@ -85,10 +108,17 @@
     }
 
     matches.forEach(p => {
+      let base = p.hobby === hobby ? 60 : 40;
+      let percent = randomMatch(base);
+
       box.innerHTML += `
         <div class="user">
           👤 ${p.name}<br>
           ❤️ Chung sở thích: ${p.hobby}<br>
+          📊 Độ hợp: <b>${percent}%</b> – ${levelText(percent)}
+          <div class="bar">
+            <div class="fill" style="width:${percent}%"></div>
+          </div>
           <button onclick="alert('💬 Bắt đầu chat với ${p.name}!')">Kết bạn</button>
         </div>
       `;
@@ -97,4 +127,4 @@
 </script>
 
 </body>
-  </html>
+</html>
